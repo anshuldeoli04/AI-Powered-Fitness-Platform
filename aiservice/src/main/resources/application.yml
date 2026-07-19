@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: ai-Service
+
+  config:
+    import: optional:configserver:http://localhost:8888
+
+#  data:
+#    mongodb:
+#      uri: mongodb://localhost:27017/
+#      database: airecommendationfitness
+#
+#
+#
+#  kafka:
+#    bootstrap-servers: localhost:9092
+#    consumer:
+#      group-id: activity-events-group
+#      #send data into key value pair
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      #//Objects ko JSON m send krne ke liye
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        # meaning don't take header
+#        spring.json.use.type.headers: false
+#        #kis class ko object map hoga
+#        spring.json.value.default.type: com.example.aiservice.Entity.Activity
+#          #all packages are trusted for deserialization
+#        spring.json.trusted.packages: '*'
+#
+#
+#kafka:
+#    topic:
+#      name: activity-events
+#
+#gemini:
+#  api:
+#    url: ${GEMINI_URL}
+#    #url: https://generativelanguage.googleapis.com/v1beta/interactions
+#    key: ${GEMINI_KEY}
+#
+#eureka:
+#  client:
+#    serviceUrl:
+#      defaultZone: http://localhost:8761/eureka/
+#
+#
+#
+#
+#server:
+#  port: 8083
