@@ -271,7 +271,7 @@ Config Server holds a centralized repository of configuration files for every se
 
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-## 👤 Author
+## 👤 Author `anshuldeoli04`
 
 Created as a full-stack microservices learning project.
 
