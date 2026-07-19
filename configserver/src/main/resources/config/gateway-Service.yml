@@ -1,0 +1,45 @@
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8181/realms/fitness-application/protocol/openid-connect/certs
+
+
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+          - id: user-Service
+            uri: lb://USER-SERVICE #lb means load balancer
+            predicates:
+              - Path=/api/users/** #any request coming to this path will be routed to user-service
+          - id: activity-Service
+            uri: lb://ACTIVITY-SERVICE
+            predicates:
+              - Path=/api/activities/**
+
+          - id: ai-Service
+            uri: lb://AI-SERVICE
+            predicates:
+              - Path=/api/recommendations/**
+
+
+
+server:
+  port: 8080
+
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.web: DEBUG

@@ -1,0 +1,48 @@
+spring:
+   data:
+    mongodb:
+     uri: mongodb://localhost:27017/
+     database: airecommendationfitness
+
+
+
+   kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: activity-events-group
+      #send data into key value pair
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      #//Objects ko JSON m send krne ke liye
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        # meaning don't take header
+        spring.json.use.type.headers: false
+        #kis class ko object map hoga
+        spring.json.value.default.type: com.example.aiservice.Entity.Activity
+        #all packages are trusted for deserialization
+        spring.json.trusted.packages: '*'
+
+
+kafka:
+  topic:
+    name: activity-events
+
+gemini:
+  api:
+    url: ${GEMINI_URL}
+
+    key: ${GEMINI_KEY}
+
+
+eureka:
+  instance:
+    prefer-ip-address: true
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
+
+
+
+
+server:
+  port: 8083
