@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: activity-Service
+
+  config:
+    import: optional:configserver:http://localhost:8888
+
+#  data:
+#    mongodb:
+#      uri: mongodb://localhost:27017/aiactivityfitness
+#      database: aiactivityfitness
+#
+#
+#  kafka:
+#    bootstrap-servers: localhost:9092
+#    producer:
+#      #send data into key value pair
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      #//Objects ko JSON m send krne ke liye
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#
+#kafka:
+#  topic:
+#    name: activity-events
+#
+#eureka:
+#  client:
+#    serviceUrl:
+#      defaultZone: http://localhost:8761/eureka/
+#
+#
+#server:
+#  port: 8082
+
+ai:
+  service:
+    url: http://localhost:8082
+
+logging:
+  level:
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+    org.mongodb.driver: INFO
+    org.springframework.web: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,mappings

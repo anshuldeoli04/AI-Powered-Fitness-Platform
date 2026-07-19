@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: configserver
+  profiles:
+    active: native
+    #Taki ye configurations ko fetch kr paye jo ki define h resource ke config folder m
+  cloud:
+    config:
+      server:
+        native:
+          search-location: classpath:/config
+
+server:
+  port: 8888

@@ -1,0 +1,50 @@
+# Build output
+target/
+**/target/
+build/
+dist/
+dist-ssr/
+
+# Dependencies
+node_modules/
+
+# Logs and crash dumps
+logs/
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# IDE/editor files
+.idea/
+.vscode/
+*.iws
+*.iml
+*.ipr
+.DS_Store
+
+# Environment and local override files
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+application-local.yml
+application-local.yaml
+application-local.properties
+bootstrap-local.yml
+bootstrap-local.yaml
+bootstrap-local.properties
+
+# Secret material
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+*.kdb
+
+# Project files currently containing local credentials
+configserver/src/main/resources/config/user-Service.yml
